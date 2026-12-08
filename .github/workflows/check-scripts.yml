@@ -1,0 +1,27 @@
+name: Check Scripts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-scripts:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: ./junior
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Run script exercise
+        run: bash task-1-script/random-data.sh
+
+      - name: Run configuration exercise
+        run: bash task-2-configuration/show-service.sh
